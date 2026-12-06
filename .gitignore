@@ -50,7 +50,7 @@ bin/
 !/.projectatlas/config.toml
 !/.projectatlas/projectatlas-nonsource-files.toon
 ### Resourcepack ###
-/surf-hud-resourcepack/
+/glasery-resourcepack/
 /tools/
 
 **/run/**

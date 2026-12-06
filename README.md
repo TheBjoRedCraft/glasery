@@ -1,23 +1,23 @@
-# surf-hud
+# glasery
 
 Pill-styled HUD elements in the boss bar and action bar, positioned with fonts from the
-surf-hud resource pack (no core shaders). Runs on Paper (`surf-hud-paper`) and Minestom
-(`surf-hud-minestom`); plugins only depend on `surf-hud-api`.
+glasery resource pack (no core shaders). Runs on Paper (`glasery-paper`) and Minestom
+(`glasery-minestom`); plugins only depend on `glasery-api`.
 
 ## Setup
 
 ```kotlin
 repositories {
-    maven("https://reposilite.slne.dev/releases")
+    maven("https://jitpack.io/")
 }
 
 dependencies {
-    compileOnly("dev.slne.surf.hud:surf-hud-api:1.0.1")
+    compileOnly("com.github.thebjoredcraft:glasery-api:+")
 }
 ```
 
-Install `surf-hud-paper` or `surf-hud-minestom` on the server and send players the
-surf-hud resource pack.
+Install `glasery-paper` on the server or `glasery-paper-shade` in your plugin and send players the
+glasery resource pack.
 
 ## Usage
 
@@ -46,23 +46,23 @@ player.hud.visible = false
 
 ## Display slots
 
-| `DisplaySlot` | Builder | Lines | Where |
-|---|---|---|---|
-| `BOSSBAR` | `line(n)` | `-1` … `2` | top of the screen, centered (default slot) |
-| `ACTIONBAR` | `actionBar(n)` | `-1` … `3` | `0` is the action bar, `-1` above it, `1` … `3` below it |
-| `HOTBAR_LEFT` | `hotbarLeft(n)` | `-1` … `1` | left of the hotbar; `0` is centered on it, `-1` / `1` are text rows in its upper / lower half without background by default |
-| `HOTBAR_RIGHT` | `hotbarRight(n)` | `-1` … `1` | right of the hotbar, mirroring `HOTBAR_LEFT` |
+| `DisplaySlot`  | Builder          | Lines      | Where                                                                                                                       |
+|----------------|------------------|------------|-----------------------------------------------------------------------------------------------------------------------------|
+| `BOSSBAR`      | `line(n)`        | `-1` … `2` | top of the screen, centered (default slot)                                                                                  |
+| `ACTIONBAR`    | `actionBar(n)`   | `-1` … `3` | `0` is the action bar, `-1` above it, `1` … `3` below it                                                                    |
+| `HOTBAR_LEFT`  | `hotbarLeft(n)`  | `-1` … `1` | left of the hotbar; `0` is centered on it, `-1` / `1` are text rows in its upper / lower half without background by default |
+| `HOTBAR_RIGHT` | `hotbarRight(n)` | `-1` … `1` | right of the hotbar, mirroring `HOTBAR_LEFT`                                                                                |
 
 The hotbar slots keep room for the offhand slot when it is shown on their side, which
 depends on the player's main hand.
 
 ## Screenshots
 
-| | |
-|---|---|
-| ![All slots and lines](img/hud-slots.png) | ![Boss bar HUD](img/hud-top.png) |
-| All slots and lines | Boss bar |
-| ![Action bar HUD](img/hud-actionbar.png) | ![Positions and styles](img/hud-variants.png) |
-| Action bar | Positions and styles |
-| ![Text rows beside the hotbar](img/hud-hotbar-left-small.png) | |
-| Text rows beside the hotbar | |
+|                                                               |                                               |
+|---------------------------------------------------------------|-----------------------------------------------|
+| ![All slots and lines](img/hud-slots.png)                     | ![Boss bar HUD](img/hud-top.png)              |
+| All slots and lines                                           | Boss bar                                      |
+| ![Action bar HUD](img/hud-actionbar.png)                      | ![Positions and styles](img/hud-variants.png) |
+| Action bar                                                    | Positions and styles                          |
+| ![Text rows beside the hotbar](img/hud-hotbar-left-small.png) |                                               |
+| Text rows beside the hotbar                                   |                                               |

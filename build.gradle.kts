@@ -1,15 +1,22 @@
-buildscript {
+import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+
+plugins {
+    kotlin("jvm") version "2.4.20" apply false
+}
+
+subprojects {
+    apply(plugin = "org.jetbrains.kotlin.jvm")
+
     repositories {
-        mavenLocal()
-        gradlePluginPortal()
-        maven("https://reposilite.slne.dev/releases")
+        mavenCentral()
     }
-    dependencies {
-        classpath("dev.slne.surf.api:surf-api-gradle-plugin:+")
+
+    extensions.configure<KotlinJvmProjectExtension> {
+        jvmToolchain(25)
     }
 }
 
 allprojects {
-    group = "dev.slne.surf.hud"
+    group = "dev.thebjoredcraft.glasery"
     version = findProperty("version") as String
 }
