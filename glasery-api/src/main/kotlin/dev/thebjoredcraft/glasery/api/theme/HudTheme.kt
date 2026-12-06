@@ -6,7 +6,7 @@ import net.kyori.adventure.key.Key
 data class HudTheme(
     /** The fonts of the [DisplaySlot.BOSSBAR] lines from line 0 downwards. */
     val lineFonts: List<Key> = DEFAULT_LINE_FONTS,
-    val spaceFont: Key = Key.key("surf", "space"),
+    val spaceFont: Key = Key.key("glasery", "space"),
     val pillCap: HudGlyph = HudGlyph('', 1),
     val pillSegments: List<HudGlyph> = binaryGlyphs(0xE002, 128),
     val negativeSpaces: List<HudGlyph> = binaryGlyphs(0xF801, 256),
@@ -21,7 +21,7 @@ data class HudTheme(
     /** The fonts of the [DisplaySlot.ACTIONBAR] lines from line -1 upwards. */
     val actionBarFontsAbove: List<Key> = DEFAULT_ACTION_BAR_FONTS_ABOVE,
     /** The font of the [DisplaySlot.HOTBAR_LEFT] and [DisplaySlot.HOTBAR_RIGHT] line. */
-    val hotbarFont: Key = Key.key("surf", "hotbar"),
+    val hotbarFont: Key = Key.key("glasery", "hotbar"),
     /** The distance between the hotbar, or whatever is next to it, and the first element beside it. */
     val hotbarGap: Int = 4,
     /** The room kept for the offhand slot on its side of the hotbar while the offhand holds an item. */
@@ -33,9 +33,9 @@ data class HudTheme(
      */
     val attackIndicatorWidth: Int = 0,
     /** The fonts of the hotbar text rows in its upper half, from line -1 upwards. */
-    val hotbarFontsAbove: List<Key> = listOf(Key.key("surf", "hotbar_above1")),
+    val hotbarFontsAbove: List<Key> = listOf(Key.key("glasery", "hotbar_above1")),
     /** The fonts of the hotbar text rows in its lower half, from line 1 downwards. */
-    val hotbarFontsBelow: List<Key> = listOf(Key.key("surf", "hotbar_below1")),
+    val hotbarFontsBelow: List<Key> = listOf(Key.key("glasery", "hotbar_below1")),
 ) {
     init {
         require(lineFonts.isNotEmpty()) { "At least one line font is required" }
@@ -54,7 +54,7 @@ data class HudTheme(
     @Deprecated("Kept for binary compatibility", level = DeprecationLevel.HIDDEN)
     constructor(
         lineFonts: List<Key> = DEFAULT_LINE_FONTS,
-        spaceFont: Key = Key.key("surf", "space"),
+        spaceFont: Key = Key.key("glasery", "space"),
         pillCap: HudGlyph = HudGlyph('', 1),
         pillSegments: List<HudGlyph> = binaryGlyphs(0xE002, 128),
         negativeSpaces: List<HudGlyph> = binaryGlyphs(0xF801, 256),
@@ -119,15 +119,19 @@ data class HudTheme(
 
     companion object {
         private val DEFAULT_LINE_FONTS =
-            listOf(Key.key("surf", "hud"), Key.key("surf", "hud2"), Key.key("surf", "hud3"))
-        private val DEFAULT_LINE_FONTS_ABOVE = listOf(Key.key("surf", "hud_above1"))
+            listOf(
+                Key.key("glasery", "hud"),
+                Key.key("glasery", "hud2"),
+                Key.key("glasery", "hud3")
+            )
+        private val DEFAULT_LINE_FONTS_ABOVE = listOf(Key.key("glasery", "hud_above1"))
         private val DEFAULT_ACTION_BAR_FONTS = listOf(
-            Key.key("surf", "actionbar"),
-            Key.key("surf", "actionbar_below1"),
-            Key.key("surf", "actionbar_below2"),
-            Key.key("surf", "actionbar_below3"),
+            Key.key("glasery", "actionbar"),
+            Key.key("glasery", "actionbar_below1"),
+            Key.key("glasery", "actionbar_below2"),
+            Key.key("glasery", "actionbar_below3"),
         )
-        private val DEFAULT_ACTION_BAR_FONTS_ABOVE = listOf(Key.key("surf", "actionbar2"))
+        private val DEFAULT_ACTION_BAR_FONTS_ABOVE = listOf(Key.key("glasery", "actionbar2"))
 
         private fun binaryGlyphs(firstCodePoint: Int, largest: Int): List<HudGlyph> =
             generateSequence(1) { it * 2 }

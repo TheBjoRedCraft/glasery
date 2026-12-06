@@ -1,7 +1,7 @@
 package dev.thebjoredcraft.glasery.example.paper.command
 
 //fun hudExampleCommand() = commandTree("hudexample") {
-//    withPermission("surf.hud.example.command")
+//    withPermission("glasery.example.command")
 //
 //    literalArgument("default") {
 //        playerExecutor { player, _ -> ExampleHud.apply(player) }
