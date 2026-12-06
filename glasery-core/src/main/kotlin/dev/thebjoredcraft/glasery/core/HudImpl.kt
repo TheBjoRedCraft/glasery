@@ -78,6 +78,16 @@ class HudImpl(
         }
     }
 
+    override fun removeAt(ids: Collection<String>) {
+        synchronized(lock) {
+            val toRemove = content.values.filter { it.id in ids }
+            if (toRemove.isNotEmpty()) {
+                toRemove.forEach { content.remove(it.id) }
+                dirty = true
+            }
+        }
+    }
+
     override fun clear() = modify {
         content.clear()
     }

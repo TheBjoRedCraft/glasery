@@ -51,54 +51,6 @@ data class HudTheme(
         require(attackIndicatorWidth >= 0) { "Attack indicator width must not be negative" }
     }
 
-    @Deprecated("Kept for binary compatibility", level = DeprecationLevel.HIDDEN)
-    constructor(
-        lineFonts: List<Key> = DEFAULT_LINE_FONTS,
-        spaceFont: Key = Key.key("glasery", "space"),
-        pillCap: HudGlyph = HudGlyph('', 1),
-        pillSegments: List<HudGlyph> = binaryGlyphs(0xE002, 128),
-        negativeSpaces: List<HudGlyph> = binaryGlyphs(0xF801, 256),
-        positiveSpaces: List<HudGlyph> = binaryGlyphs(0xF821, 256),
-        paddingLeft: Int = 5,
-        paddingRight: Int = 4,
-        gap: Int = 3,
-    ) : this(
-        lineFonts, spaceFont, pillCap, pillSegments, negativeSpaces, positiveSpaces,
-        paddingLeft, paddingRight, gap,
-    )
-
-    @Deprecated("Kept for binary compatibility", level = DeprecationLevel.HIDDEN)
-    fun copy(
-        lineFonts: List<Key> = this.lineFonts,
-        spaceFont: Key = this.spaceFont,
-        pillCap: HudGlyph = this.pillCap,
-        pillSegments: List<HudGlyph> = this.pillSegments,
-        negativeSpaces: List<HudGlyph> = this.negativeSpaces,
-        positiveSpaces: List<HudGlyph> = this.positiveSpaces,
-        paddingLeft: Int = this.paddingLeft,
-        paddingRight: Int = this.paddingRight,
-        gap: Int = this.gap,
-    ) = copy(
-        lineFonts,
-        spaceFont,
-        pillCap,
-        pillSegments,
-        negativeSpaces,
-        positiveSpaces,
-        paddingLeft,
-        paddingRight,
-        gap,
-        actionBarFonts,
-        lineFontsAbove,
-        actionBarFontsAbove,
-        hotbarFont,
-        hotbarGap,
-        offhandWidth,
-        attackIndicatorWidth,
-        hotbarFontsAbove,
-        hotbarFontsBelow,
-    )
-
     /** The number of [DisplaySlot.BOSSBAR] lines. */
     val lines: Int get() = lineFonts.size
 
