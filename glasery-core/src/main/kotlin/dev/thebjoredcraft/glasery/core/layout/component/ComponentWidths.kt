@@ -5,7 +5,7 @@ import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.ObjectComponent
 import net.kyori.adventure.text.flattener.ComponentFlattener
 
-object ComponentWidths {
+internal object ComponentWidths {
     private val flattener = ComponentFlattener.basic().toBuilder()
         .mapper(ObjectComponent::class.java) { GlyphWidths.OBJECT.toString() }
         .build()

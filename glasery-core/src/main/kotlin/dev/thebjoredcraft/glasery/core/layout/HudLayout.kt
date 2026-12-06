@@ -8,7 +8,7 @@ import dev.thebjoredcraft.glasery.core.platform.HudHands
 import net.kyori.adventure.key.Key
 import net.kyori.adventure.text.Component
 
-object HudLayout {
+internal object HudLayout {
     private const val HOTBAR_HALF_WIDTH = 91
 
     fun compose(

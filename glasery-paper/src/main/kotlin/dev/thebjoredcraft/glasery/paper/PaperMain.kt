@@ -13,10 +13,10 @@ class PaperMain : JavaPlugin() {
 
     override fun onEnable() {
         Bukkit.getPluginManager().registerEvents(HudConnectionListener, this)
-        Bukkit.getOnlinePlayers().forEach { PaperSurfHud.INSTANCE.handleJoin(it.uniqueId) }
+        Bukkit.getOnlinePlayers().forEach { PaperHudInstance.INSTANCE.handleJoin(it.uniqueId) }
 
         tickTask = Bukkit.getAsyncScheduler().runAtFixedRate(
-            this, { PaperSurfHud.INSTANCE.tick() }, 50, 50,
+            this, { PaperHudInstance.INSTANCE.tick() }, 50, 50,
             TimeUnit.MILLISECONDS
         )
     }
@@ -25,6 +25,6 @@ class PaperMain : JavaPlugin() {
         tickTask?.cancel()
         tickTask = null
 
-        Bukkit.getOnlinePlayers().forEach { PaperSurfHud.INSTANCE.remove(it.uniqueId) }
+        Bukkit.getOnlinePlayers().forEach { PaperHudInstance.INSTANCE.remove(it.uniqueId) }
     }
 }

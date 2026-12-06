@@ -1,13 +1,13 @@
 package dev.thebjoredcraft.glasery.core
 
 import dev.thebjoredcraft.glasery.api.Hud
-import dev.thebjoredcraft.glasery.api.SurfHud
+import dev.thebjoredcraft.glasery.api.HudInstance
 import dev.thebjoredcraft.glasery.api.theme.HudTheme
 import dev.thebjoredcraft.glasery.core.platform.HudPlatform
 import java.util.*
 import java.util.concurrent.ConcurrentHashMap
 
-abstract class AbstractSurfHud : SurfHud {
+abstract class AbstractHudInstance : HudInstance {
     protected abstract val platform: HudPlatform
 
     private val huds = ConcurrentHashMap<UUID, HudImpl>()

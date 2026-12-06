@@ -8,7 +8,7 @@ import net.kyori.adventure.text.format.NamedTextColor
 import net.kyori.adventure.text.format.ShadowColor
 import kotlin.math.abs
 
-class HudComposer(private val theme: HudTheme, private val font: Key) {
+internal class HudComposer(private val theme: HudTheme, private val font: Key) {
     private val parts = mutableListOf<Component>()
 
     var width = 0

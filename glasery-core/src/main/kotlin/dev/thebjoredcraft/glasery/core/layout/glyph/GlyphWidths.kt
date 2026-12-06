@@ -1,6 +1,6 @@
 package dev.thebjoredcraft.glasery.core.layout.glyph
 
-object GlyphWidths {
+internal object GlyphWidths {
     /** Placeholder for sprite and player head object components, rendered by the client with an 8px advance. */
     const val OBJECT = '\uFFFF'
     private const val OBJECT_ADVANCE = 8

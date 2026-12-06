@@ -4,9 +4,9 @@ import dev.thebjoredcraft.glasery.api.theme.HudTheme
 import net.kyori.adventure.identity.Identified
 import java.util.*
 
-private val service = requiredService<SurfHud>()
+private val service = requiredService<HudInstance>()
 
-interface SurfHud {
+interface HudInstance {
     var theme: HudTheme
 
     fun hud(viewer: UUID): Hud
@@ -15,10 +15,10 @@ interface SurfHud {
 
     fun remove(viewer: UUID)
 
-    companion object : SurfHud by service {
-        val instance: SurfHud get() = service
+    companion object : HudInstance by service {
+        val instance: HudInstance get() = service
     }
 }
 
 val Identified.hud: Hud
-    get() = SurfHud.hud(identity().uuid())
+    get() = HudInstance.hud(identity().uuid())

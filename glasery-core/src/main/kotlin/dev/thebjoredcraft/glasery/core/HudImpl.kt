@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit
 
 class HudImpl(
     override val viewer: UUID,
-    private val service: AbstractSurfHud,
+    private val service: AbstractHudInstance,
 ) : Hud {
     private val lock = Any()
     private val content = LinkedHashMap<String, HudElement>()

@@ -9,3 +9,5 @@ include("glasery-api")
 include("glasery-core")
 include("glasery-paper")
 include("glasery-paper-example")
+
+include("glasery-paper-shade")

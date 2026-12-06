@@ -6,7 +6,7 @@ import net.kyori.adventure.text.format.Style
 import net.kyori.adventure.text.format.TextDecoration
 import java.util.*
 
-class ComponentWidthListener : FlattenerListener {
+internal class ComponentWidthListener : FlattenerListener {
     private val bold = ArrayDeque<Boolean>()
     var width = 0
         private set
